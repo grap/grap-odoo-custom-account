@@ -6,6 +6,31 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 -->
 <odoo>
 
+    <record id="view_account_account_tree" model="ir.ui.view">
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_list" />
+        <field name="arch" type="xml">
+            <field name="reconcile" position="after">
+                <field name="export_add_company_suffix" optional="hide" widget="boolean_toggle"/>
+                <field name="export_add_partner_suffix" optional="hide" widget="boolean_toggle"/>
+                <field name="export_suffix_on_tax_required" optional="hide" widget="boolean_toggle"/>
+                <field name="export_suffix_on_tax_default" optional="hide" attrs="{'invisible': [('export_suffix_on_tax_required', '=', False)]}"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_account_account_search" model="ir.ui.view">
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_search" />
+        <field name="arch" type="xml">
+            <filter name="activeacc" position="after">
+                <filter string="Add Company Suffix" name="filter_export_add_company_suffix" domain="[('export_add_company_suffix','=', 'True')]"/>
+                <filter string="Add Partner Suffix" name="filter_export_add_partner_suffix" domain="[('export_add_partner_suffix','=', 'True')]"/>
+                <filter string="Export according to Taxes" name="filter_export_suffix_on_tax_required" domain="[('export_suffix_on_tax_required','=', 'True')]"/>
+            </filter>
+        </field>
+    </record>
+
     <record id="view_account_account_form" model="ir.ui.view">
         <field name="model">account.account</field>
         <field name="inherit_id" ref="account.view_account_form" />
