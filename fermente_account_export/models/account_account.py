@@ -68,10 +68,10 @@ class AccountAccount(models.Model):
                     result += "YYY"
             if fiscal_company.third_account_add_partner_suffix:
                 # Partner Suffix
-                if line and line.partner_id:
-                    result += line.partner_id.export_suffix
-                else:
+                if not line:
                     result += "AAAA"
+                elif line.partner_id:
+                    result += line.partner_id.export_suffix
 
         # Tax Suffix
         if self.export_suffix_on_tax_required:
