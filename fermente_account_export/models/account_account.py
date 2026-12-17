@@ -35,21 +35,84 @@ class AccountAccount(models.Model):
 
     export_code_emulation_error = fields.Char(compute="_compute_export_code_emulation")
 
+    export_add_company_suffix = fields.Boolean(
+        string="Add Company Suffix",
+        compute="_compute_export_add_company_suffix",
+        store=True,
+        readonly=False,
+        help="When exporting this account, the company code"
+        " will be suffixed at the end of the accounting code.",
+    )
+
+    export_add_partner_suffix = fields.Boolean(
+        string="Add Partner Suffix",
+        compute="_compute_export_add_partner_suffix",
+        store=True,
+        readonly=False,
+        help="When exporting this account, the partner code"
+        " will be suffixed at the end of the accounting code.",
+    )
+
+    @api.depends(
+        "account_type",
+        "company_id.fiscal_type",
+        "company_id.fiscal_company_id.third_account_add_company_suffix",
+    )
+    def _compute_export_add_company_suffix(self):
+        for account in self:
+            account.export_add_company_suffix = (
+                account.company_id.fiscal_company_id.third_account_add_company_suffix
+                and account.company_id.fiscal_type
+                in [
+                    "fiscal_child",
+                    "fiscal_mother",
+                ]
+                and account.account_type in ["asset_receivable", "liability_payable"]
+            )
+
+    @api.depends(
+        "account_type", "company_id.fiscal_company_id.third_account_add_partner_suffix"
+    )
+    def _compute_export_add_partner_suffix(self):
+        for account in self:
+            account.export_add_partner_suffix = (
+                account.company_id.fiscal_company_id.third_account_add_partner_suffix
+                and account.account_type
+                in [
+                    "asset_receivable",
+                    "liability_payable",
+                ]
+            )
+
     @api.depends(
         "account_type",
         "company_id.fiscal_type",
         "export_suffix_on_tax_required",
         "export_suffix_on_tax_default",
+        "export_add_company_suffix",
+        "export_add_partner_suffix",
     )
     def _compute_export_code_emulation(self):
         for account in self:
             code, message = account._get_account_code(False)
             account.export_code_emulation = code
             account.export_code_emulation_error = message
-            account.export_code_emulation_tooltip = _(
-                "- 'T' symbolizes the tax suffix that will be added at the end of the"
-                " code of the Profit & Loss account,"
-                " according to the VAT collected or deducted."
+            account.export_code_emulation_tooltip = (
+                _(
+                    "- 'YYY' symbolizes the trigram of the activity that will be added"
+                    " at the end of the code of account"
+                    " (generally for payable and receivable accounts).\n"
+                )
+                + _(
+                    "- 'AAAA' symbolizes the suffix of the partner that will be added"
+                    " at the end of the code of account"
+                    " (generally for payable and receivable accounts).\n"
+                )
+                + _(
+                    "- 'T' symbolizes the tax suffix that will be added"
+                    " at the end of the code of the Profit & Loss account,"
+                    " according to the VAT collected or deducted."
+                )
             )
 
     def _get_account_code(self, line):
@@ -59,19 +122,27 @@ class AccountAccount(models.Model):
         # Base Account Code
         result = self.code
 
-        if self.account_type in ["asset_receivable", "liability_payable"]:
-            if fiscal_company.third_account_add_company_suffix:
-                # Company Suffix
-                if line and line.company_id.fiscal_type in ["fiscal_child"]:
-                    result += line.company_id.code
-                elif self.company_id.fiscal_type in ["fiscal_child", "fiscal_mother"]:
-                    result += "YYY"
-            if fiscal_company.third_account_add_partner_suffix:
-                # Partner Suffix
-                if not line:
-                    result += "AAAA"
-                elif line.partner_id:
-                    result += line.partner_id.export_suffix
+        # Company Suffix
+        if (
+            fiscal_company.third_account_add_company_suffix
+            and self.export_add_company_suffix
+        ):
+            if not line:
+                # For demo display
+                result += "YYY"
+            else:
+                result += line.company_id.code
+
+        # Partner Suffix
+        if (
+            fiscal_company.third_account_add_partner_suffix
+            and self.export_add_partner_suffix
+        ):
+            if not line:
+                # For demo display
+                result += "AAAA"
+            elif line.partner_id:
+                result += line.partner_id.export_suffix
 
         # Tax Suffix
         if self.export_suffix_on_tax_required:

@@ -17,10 +17,12 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
             </sheet>
             <xpath expr="//page[@name='accounting']/group" position="after">
                 <group string="Export Settings">
-                    <field name="export_code_emulation"/>
-                    <field name="export_code_emulation_tooltip" string="" class="fst-italic text-muted"/>
+                    <field name="export_add_company_suffix"/>
+                    <field name="export_add_partner_suffix"/>
                     <field name="export_suffix_on_tax_required"/>
                     <field name="export_suffix_on_tax_default" attrs="{'invisible': [('export_suffix_on_tax_required', '=', False)]}"/>
+                    <field name="export_code_emulation"/>
+                    <field name="export_code_emulation_tooltip" string="" class="fst-italic text-muted"/>
                 </group>
             </xpath>
         </field>
