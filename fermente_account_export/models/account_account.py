@@ -63,7 +63,7 @@ class AccountAccount(models.Model):
             if fiscal_company.third_account_add_company_suffix:
                 # Company Suffix
                 if line and line.company_id.fiscal_type in ["fiscal_child"]:
-                    result += self.company_id.code
+                    result += line.company_id.code
                 elif self.company_id.fiscal_type in ["fiscal_child", "fiscal_mother"]:
                     result += "YYY"
             if fiscal_company.third_account_add_partner_suffix:
