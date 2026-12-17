@@ -39,6 +39,7 @@
         "views/view_res_partner.xml",
         "wizards/view_wizard_res_partner_add_export_code.xml",
         "wizards/view_wizard_account_export.xml",
+        "wizards/view_wizard_account_unexport.xml",
         "wizards/view_res_config_settings.xml",
         "reports/report_account_export_xlsx.xml",
     ],
