@@ -633,8 +633,8 @@ msgstr "Aucune pièce comptable ne peut être exportée."
 
 #. module: fermente_account_export
 #: model_terms:ir.ui.view,arch_db:fermente_account_export.view_account_move_search
-msgid "Not Exported"
-msgstr "Pas importé"
+msgid "Posted and Not Exported"
+msgstr "Comptabilisées et non exportées"
 
 #. module: fermente_account_export
 #: model:ir.model.fields,field_description:fermente_account_export.field_account_export__message_needaction_counter
