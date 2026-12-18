@@ -9,6 +9,3 @@
         <field name="attachment" eval="False"/>
     </record>
 </odoo>
-
-<!--         <field name="attachment">object.file_name</field>
- -->
