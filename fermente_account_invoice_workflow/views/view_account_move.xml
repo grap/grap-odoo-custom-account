@@ -94,43 +94,6 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
                     />
             </button>
 
-            <!-- Set to readonly when it's verified -->
-            <xpath
-                expr="//field[@name='invoice_date']"
-                position="attributes">
-                    <attribute name="attrs">{'readonly': [('is_verified', '=', True)]}</attribute>
-            </xpath>
-            <xpath
-                expr="//field[@name='invoice_date_due']"
-                position="attributes">
-                    <attribute name="attrs">{'readonly': [('is_verified', '=', True)]}</attribute>
-            </xpath>
-            <xpath
-                expr="//field[@name='supplier_invoice_number']"
-                position="attributes">
-                    <attribute name="attrs">{'readonly': [('is_verified', '=', True)]}</attribute>
-            </xpath>
-            <xpath
-                expr="//field[@name='fiscal_position_id']"
-                position="attributes">
-                    <attribute name="attrs">{'readonly': [('is_verified', '=', True)]}</attribute>
-            </xpath>
-            <xpath
-                expr="//field[@name='invoice_line_ids']"
-                position="attributes">
-                    <attribute name="attrs">{'readonly': [('is_verified', '=', True)]}</attribute>
-            </xpath>
-            <xpath
-                expr="//field[@name='line_ids']"
-                position="attributes">
-                    <attribute name="attrs">{'readonly': [('is_verified', '=', True)]}</attribute>
-            </xpath>
-            <xpath
-                expr="//field[@name='invoice_vendor_bill_id']"
-                position="attributes">
-                    <attribute name="attrs">{'readonly': [('is_verified', '=', True)]}</attribute>
-            </xpath>
-
         </field>
     </record>
 
