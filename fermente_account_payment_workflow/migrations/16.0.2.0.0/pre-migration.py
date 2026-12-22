@@ -21,7 +21,7 @@ def migrate(env, version):
     openupgrade.rename_columns(
         env.cr,
         {
-            "account_move": [("is_payment_checked", False)],
-            "account_payment": [("is_checked", False)],
+            "account_move": [("is_payment_checked", None)],
+            "account_payment": [("is_checked", None)],
         },
     )

@@ -10,6 +10,6 @@
     "author": "GRAP",
     "website": "https://github.com/grap/grap-odoo-custom-account",
     "license": "AGPL-3",
-    "depends": ["fermente_account_move_workflow"],
+    "depends": ["account", "point_of_sale"],
     "installable": True,
 }
