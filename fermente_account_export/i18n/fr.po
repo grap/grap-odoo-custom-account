@@ -24,8 +24,9 @@ msgid ""
 "- 'AAAA' symbolizes the suffix of the partner that will be added at the end "
 "of the code of account (generally for payable and receivable accounts).\n"
 msgstr ""
-"- 'AAAA' représente le suffixe de partenaire qui sera ajouté à la fin du code comptable"
-" (généralement pour les comptes de tiers, clients et fournisseurs).\n"
+"- 'AAAA' représente le suffixe de partenaire qui sera ajouté à la fin du "
+"code comptable (généralement pour les comptes de tiers, clients et "
+"fournisseurs).\n"
 
 #. module: fermente_account_export
 #. odoo-python
@@ -47,8 +48,9 @@ msgid ""
 "- 'YYY' symbolizes the trigram of the activity that will be added at the end"
 " of the code of account (generally for payable and receivable accounts).\n"
 msgstr ""
-" - 'YYY' représente le trigramme de l'activité qui sera ajouté à la fin du code comptable."
-" (Généralement pour les comptes de tiers, clients et fournisseurs).\n"
+" - 'YYY' représente le trigramme de l'activité qui sera ajouté à la fin du "
+"code comptable. (Généralement pour les comptes de tiers, clients et "
+"fournisseurs).\n"
 
 #. module: fermente_account_export
 #: model_terms:ir.ui.view,arch_db:fermente_account_export.view_res_config_settings_form
@@ -165,6 +167,7 @@ msgstr "Ajouter les codes d'export comptable"
 #: model:ir.model.fields,field_description:fermente_account_export.field_account_chart_template__third_account_add_company_suffix
 #: model:ir.model.fields,field_description:fermente_account_export.field_res_company__third_account_add_company_suffix
 #: model:ir.model.fields,field_description:fermente_account_export.field_res_config_settings__third_account_add_company_suffix
+#: model_terms:ir.ui.view,arch_db:fermente_account_export.view_account_account_search
 msgid "Add Company Suffix"
 msgstr "Ajouter un suffixe de société"
 
@@ -173,6 +176,7 @@ msgstr "Ajouter un suffixe de société"
 #: model:ir.model.fields,field_description:fermente_account_export.field_account_chart_template__third_account_add_partner_suffix
 #: model:ir.model.fields,field_description:fermente_account_export.field_res_company__third_account_add_partner_suffix
 #: model:ir.model.fields,field_description:fermente_account_export.field_res_config_settings__third_account_add_partner_suffix
+#: model_terms:ir.ui.view,arch_db:fermente_account_export.view_account_account_search
 msgid "Add Partner Suffix"
 msgstr "Ajouter un suffixe de partenaire"
 
@@ -353,6 +357,7 @@ msgstr "Type d'export"
 #. module: fermente_account_export
 #: model:ir.model.fields,field_description:fermente_account_export.field_account_account__export_suffix_on_tax_required
 #: model:ir.model.fields,field_description:fermente_account_export.field_account_account_template__export_suffix_on_tax_required
+#: model_terms:ir.ui.view,arch_db:fermente_account_export.view_account_account_search
 msgid "Export according to Taxes"
 msgstr "Exporter selon les taxes"
 
@@ -362,12 +367,17 @@ msgid "Export to Accounting Software"
 msgstr "Exporter dans un logiciel comptable"
 
 #. module: fermente_account_export
+#: model:ir.model.fields,field_description:fermente_account_export.field_wizard_account_export__exported_move_ids
+msgid "Exported Move"
+msgstr "Pièces exportées"
+
+#. module: fermente_account_export
 #: model:ir.model.fields,field_description:fermente_account_export.field_wizard_account_unexport__exported_move_qty
 msgid "Exported Move Qty"
 msgstr "Nombre de pièces exportées"
 
 #. module: fermente_account_export
-#: model:ir.model.fields,field_description:fermente_account_export.field_wizard_account_export__exported_move_ids
+#: model:ir.model.fields,field_description:fermente_account_export.field_wizard_account_export__exported_move_qty
 msgid "Exported Moves"
 msgstr "Pièces exportées"
 
@@ -461,6 +471,7 @@ msgstr "Si coché, de nouveaux messages demandent votre attention."
 
 #. module: fermente_account_export
 #: model:ir.model.fields,help:fermente_account_export.field_account_export__message_has_error
+#: model:ir.model.fields,help:fermente_account_export.field_account_export__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Si coché, certains messages ont une erreur de livraison."
 
@@ -710,16 +721,6 @@ msgid "Posted and Not Exported"
 msgstr "Comptabilisées et non exportées"
 
 #. module: fermente_account_export
-#: model:ir.model.fields,field_description:fermente_account_export.field_wizard_account_export__exported_move_qty
-msgid "Quantity of Exported Moves"
-msgstr "Nombre de pièces exportées"
-
-#. module: fermente_account_export
-#: model:ir.model.fields,field_description:fermente_account_export.field_wizard_account_export__selected_move_qty
-msgid "Quantity of Selected Moves"
-msgstr "Nombre de pièces sélectionnées"
-
-#. module: fermente_account_export
 #: model:ir.model.fields,field_description:fermente_account_export.field_account_tax__export_suffix_required
 msgid "Require Export Suffix"
 msgstr "Requiert un suffixe d'export"
@@ -740,6 +741,16 @@ msgstr "Utilisateur responsable"
 #: model:ir.model.fields.selection,name:fermente_account_export.selection__res_company__export_type__sage
 msgid "Sage (Mache)"
 msgstr "Sage (Mache)"
+
+#. module: fermente_account_export
+#: model:ir.model.fields,field_description:fermente_account_export.field_wizard_account_export__selected_move_ids
+msgid "Selected Move"
+msgstr "Pièces sélectionnées"
+
+#. module: fermente_account_export
+#: model:ir.model.fields,field_description:fermente_account_export.field_wizard_account_export__selected_move_qty
+msgid "Selected Moves"
+msgstr "Pièces sélectionnées"
 
 #. module: fermente_account_export
 #: model_terms:ir.ui.view,arch_db:fermente_account_export.view_wizard_account_export_form
@@ -918,7 +929,8 @@ msgid ""
 "When exporting this account, the company code will be suffixed at the end of"
 " the accounting code."
 msgstr ""
-"En exportant le compte, le code de la société sera ajouté, à la fin du code comptable."
+"En exportant le compte, le code de la société sera ajouté, à la fin du code "
+"comptable."
 
 #. module: fermente_account_export
 #: model:ir.model.fields,help:fermente_account_export.field_account_account__export_add_partner_suffix
@@ -926,7 +938,8 @@ msgid ""
 "When exporting this account, the partner code will be suffixed at the end of"
 " the accounting code."
 msgstr ""
-"En exportant le compte, le suffixe du partenaire sera ajouté, à la fin du code comptable."
+"En exportant le compte, le suffixe du partenaire sera ajouté, à la fin du "
+"code comptable."
 
 #. module: fermente_account_export
 #: model_terms:ir.ui.view,arch_db:fermente_account_export.view_account_tax_search
@@ -965,7 +978,9 @@ msgstr "Vous avez sélectionné"
 #. module: fermente_account_export
 #: model_terms:ir.ui.view,arch_db:fermente_account_export.view_wizard_account_unexport_form
 msgid "You have selected <b>0</b> exported move. No export can be cancelled."
-msgstr "Vous avez sélectionné <b>0</b> pièce comptable exportée. Aucun export ne peut être annulé."
+msgstr ""
+"Vous avez sélectionné <b>0</b> pièce comptable exportée. Aucun export ne "
+"peut être annulé."
 
 #. module: fermente_account_export
 #: model_terms:ir.ui.view,arch_db:fermente_account_export.view_wizard_account_export_form

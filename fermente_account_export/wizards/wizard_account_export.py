@@ -18,10 +18,15 @@ class WizardAccountExport(models.TransientModel):
         default=lambda s: s._default_company_id(),
     )
 
-    export_type = fields.Selection(
-        related="company_id.export_type",
-        readonly=False,
-        required=True,
+    selected_move_ids = fields.Many2many(
+        relation="wizard_export_selected_moves",
+        comodel_name="account.move",
+        default=lambda s: s._default_selected_move_ids(),
+    )
+
+    selected_move_qty = fields.Integer(
+        string="Selected Moves",
+        default=lambda s: s._default_selected_move_qty(),
     )
 
     fiscal_year_id = fields.Many2one(
@@ -31,6 +36,12 @@ class WizardAccountExport(models.TransientModel):
         default=lambda s: s._default_fiscal_year_id(),
         help="Only the moves in this fiscal year will be exported",
         domain="[('company_id', '=', company_id)]",
+    )
+
+    export_type = fields.Selection(
+        related="company_id.export_type",
+        readonly=False,
+        required=True,
     )
 
     description = fields.Text(help="Extra Description for Accountant Manager.")
@@ -61,23 +72,15 @@ class WizardAccountExport(models.TransientModel):
 
     ignored_tax_move_qty = fields.Integer(compute="_compute_move_selection", store=True)
 
-    selected_move_qty = fields.Integer(
-        string="Quantity of Selected Moves",
-        readonly=True,
-        compute="_compute_move_selection",
-        store=True,
-    )
-
     exported_move_ids = fields.Many2many(
-        string="Exported Moves",
+        relation="wizard_export_exported_moves",
         comodel_name="account.move",
         compute="_compute_move_selection",
         store=True,
     )
 
     exported_move_qty = fields.Integer(
-        string="Quantity of Exported Moves",
-        readonly=True,
+        string="Exported Moves",
         compute="_compute_move_selection",
         store=True,
     )
@@ -87,10 +90,6 @@ class WizardAccountExport(models.TransientModel):
         if self.env.company.fiscal_type == "group":
             raise ValidationError(_("Unable to export account moves at group level"))
         return self.env.company.fiscal_company_id.id
-
-    @api.model
-    def _default_export_type(self):
-        return self.env.company.export_type
 
     @api.model
     def _default_fiscal_year_id(self):
@@ -106,16 +105,21 @@ class WizardAccountExport(models.TransientModel):
             if fiscal_year.date_from <= min_date and max_date <= fiscal_year.date_to:
                 return fiscal_year.id
 
-    @api.depends("fiscal_year_id")
+    @api.model
+    def _default_selected_move_ids(self):
+        return self.env["account.move"].browse(self.env.context.get("active_ids", []))
+
+    @api.model
+    def _default_selected_move_qty(self):
+        return len(self.env.context.get("active_ids", []))
+
+    @api.depends("fiscal_year_id", "selected_move_ids")
     def _compute_move_selection(self):
         AccountMove = self.env["account.move"]
         AccountJournal = self.env["account.journal"]
 
         for wizard in self:
-            selected_moves = AccountMove.browse(self.env.context.get("active_ids", []))
-            wizard.selected_move_qty = len(selected_moves)
-
-            selection_domain = [("id", "in", self.env.context.get("active_ids", []))]
+            selection_domain = [("id", "in", wizard.selected_move_ids.ids)]
             full_domain = selection_domain[:]
 
             # filter by state (remove draft)
@@ -126,7 +130,7 @@ class WizardAccountExport(models.TransientModel):
 
             if wizard.company_id.fiscal_company_id.third_account_add_partner_suffix:
                 # Filter by partner without export suffix
-                incorrect_partner_move_lines = selected_moves.mapped(
+                incorrect_partner_move_lines = wizard.selected_move_ids.mapped(
                     "line_ids"
                 ).filtered(
                     lambda x: x.partner_id and x.partner_id.export_suffix is False
@@ -138,7 +142,9 @@ class WizardAccountExport(models.TransientModel):
                 full_domain += [("id", "not in", incorrect_partner_move_ids)]
 
             # Filter by tax code without export suffix
-            incorrect_tax_move_lines = selected_moves.mapped("line_ids").filtered(
+            incorrect_tax_move_lines = wizard.selected_move_ids.mapped(
+                "line_ids"
+            ).filtered(
                 lambda x: x.account_id.export_suffix_on_tax_required
                 and False in x.mapped("tax_ids.export_suffix")
             )

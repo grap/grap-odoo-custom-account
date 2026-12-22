@@ -1,0 +1,58 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fermente_account_move_workflow
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 10:41+0000\n"
+"PO-Revision-Date: 2026-12-22 10:41+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: fermente_account_move_workflow
+#: model:ir.model.fields,help:fermente_account_move_workflow.field_account_journal__new_move_to_check
+msgid ""
+"If enable, new moves will be mark as 'To Check' if there are not created by "
+"accountant"
+msgstr "Si la case est cochée, les nouvelles pièces comptables seront marquées comme 'A vérifier', si elle n'ont pas été créé par un comptable."
+
+#. module: fermente_account_move_workflow
+#: model:ir.model.fields,help:fermente_account_move_workflow.field_account_bank_statement_line__to_check
+#: model:ir.model.fields,help:fermente_account_move_workflow.field_account_move__to_check
+#: model:ir.model.fields,help:fermente_account_move_workflow.field_account_payment__to_check
+msgid ""
+"If this checkbox is ticked, it means that the user was not sure of all the "
+"related information at the time of the creation of the move and that the "
+"move needs to be checked again."
+msgstr ""
+"Si cette case est cochée, cela signifie que l'utilisateur n'était pas sûr de"
+" toutes les informations relatives au moment de la création de la pièce "
+"comptable et qu'elle doit être vérifiée à nouveau."
+
+#. module: fermente_account_move_workflow
+#: model:ir.model,name:fermente_account_move_workflow.model_account_journal
+msgid "Journal"
+msgstr "Journal"
+
+#. module: fermente_account_move_workflow
+#: model:ir.model,name:fermente_account_move_workflow.model_account_move
+msgid "Journal Entry"
+msgstr "Pièce comptable"
+
+#. module: fermente_account_move_workflow
+#: model:ir.model.fields,field_description:fermente_account_move_workflow.field_account_journal__new_move_to_check
+msgid "New Move To Check"
+msgstr "Nouvelle pièce à vérifier"
+
+#. module: fermente_account_move_workflow
+#: model:ir.model.fields,field_description:fermente_account_move_workflow.field_account_bank_statement_line__to_check
+#: model:ir.model.fields,field_description:fermente_account_move_workflow.field_account_move__to_check
+#: model:ir.model.fields,field_description:fermente_account_move_workflow.field_account_payment__to_check
+msgid "To Check"
+msgstr "À vérifier"
